@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PB VIP CLUB — Exclusive Lifestyle Community</title>
+
+    <!-- Google Fonts: Cinzel (Luxury Serif) & Plus Jakarta Sans (Clean UI Copy) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Custom Dark-Luxury Theme -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serifLuxury: ['"Cinzel"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#050505',
+                        crimsonGlow: '#8B0024',
+                        champagneGold: '#D4AF37',
+                    },
+                    keyframes: {
+                        shimmerSweep: {
+                            '0%': { transform: 'translateX(-150%) skewX(-18deg)' },
+                            '100%': { transform: 'translateX(250%) skewX(-18deg)' },
+                        },
+                    },
+                    animation: {
+                        shimmerSweep: 'shimmerSweep 3s cubic-bezier(0.4, 0, 0.2, 1) infinite',
+                    },
+                },
+            },
+        };
+    </script>
+
+    <!-- Base Reset, Glassmorphism & Accessibility -->
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            min-height: 100dvh;
+            background-color: #050505;
+            overflow-x: hidden;
+        }
+
+        .luxury-card {
+            background: linear-gradient(165deg, rgba(18, 16, 20, 0.88) 0%, rgba(8, 7, 10, 0.96) 100%);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+        }
+
+        .club-title {
+            font-size: clamp(1.65rem, 6vw, 2.15rem);
+        }
+
+        .club-subtitle {
+            font-size: clamp(0.8125rem, 3.2vw, 0.9rem);
+        }
+
+        .modal-backdrop {
+            background: rgba(4, 4, 6, 0.84);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .animate-shimmerSweep {
+                animation: none !important;
+            }
+        }
+    </style>
+
+    <!-- =================================================================== -->
+    <!-- META PIXEL BASE CODE (UNCOMMENT AND REPLACE 'YOUR_PIXEL_ID')        -->
+    <!-- =================================================================== -->
+    <!--
+    <script>
+        !function(f,b,e,v,n,t,s)
+        {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+        n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+        if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+        n.queue=[];t=b.createElement(e);t.async=!0;
+        t.src=v;s=b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t,s)}(window, document,'script',
+        'https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', 'YOUR_PIXEL_ID');
+        fbq('track', 'PageView');
+    </script>
+    <noscript>
+        <img height="1" width="1" style="display:none"
+             src="https://www.facebook.com/tr?id=YOUR_PIXEL_ID&ev=PageView&noscript=1" />
+    </noscript>
+    -->
+</head>
+
+<body class="bg-obsidian text-slate-100 font-sans antialiased min-h-[100dvh] w-full flex flex-col items-center justify-center p-3.5 sm:p-6 overflow-x-hidden relative selection:bg-champagneGold/30 selection:text-white">
+
+    <!-- =================================================================== -->
+    <!-- SUBTLE AMBIENT CRIMSON & CHAMPAGNE-GOLD RADIAL GLOWS                -->
+    <!-- =================================================================== -->
+    <div aria-hidden="true" class="pointer-events-none fixed inset-0 -z-20 overflow-hidden">
+        <div class="absolute -top-24 -left-24 w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-crimsonGlow/30 blur-[130px]"></div>
+        <div class="absolute top-1/3 -right-24 w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-champagneGold/15 blur-[135px]"></div>
+        <div class="absolute -bottom-28 left-1/2 -translate-x-1/2 w-80 h-64 sm:w-[440px] sm:h-72 rounded-full bg-crimsonGlow/20 blur-[140px]"></div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- CENTERED COMPACT DARK-LUXURY COMMUNITY CARD                         -->
+    <!-- =================================================================== -->
+    <main class="w-full max-w-[420px] mx-auto flex flex-col items-center">
+        <!-- Crisp 1px Gold-Tinted Border Wrapper -->
+        <div class="w-full p-[1px] rounded-[26px] bg-gradient-to-b from-champagneGold/65 via-champagneGold/20 to-crimsonGlow/35 shadow-[0_24px_70px_-14px_rgba(0,0,0,0.92),0_0_45px_-18px_rgba(212,175,55,0.22)]">
+            <section class="luxury-card rounded-[25px] px-5 py-6 sm:px-8 sm:py-8 text-center flex flex-col items-center relative overflow-hidden">
+
+                <!-- Subtle Top Internal Glow -->
+                <div aria-hidden="true" class="pointer-events-none absolute -top-16 left-1/2 -translate-x-1/2 w-56 h-28 rounded-full bg-champagneGold/15 blur-[60px]"></div>
+
+                <!-- 1. Top Subtle Pill Badge -->
+                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-champagneGold/[0.08] border border-champagneGold/30 mb-5 relative z-10">
+                    <span class="w-1.5 h-1.5 rounded-full bg-champagneGold"></span>
+                    <span class="text-[10px] sm:text-[11px] font-semibold tracking-[0.16em] uppercase text-[#f1d88a]">
+                        Exclusive Lifestyle Community
+                    </span>
+                </div>
+
+                <!-- 2. Original Gold Tuxedo Bowtie & Subtle Crown/Diamond Emblem -->
+                <div class="relative mb-5">
+                    <div aria-hidden="true" class="absolute -inset-2 rounded-full bg-champagneGold/20 blur-md"></div>
+                    <div class="relative w-[68px] h-[68px] sm:w-[74px] sm:h-[74px] rounded-full p-[1.5px] bg-gradient-to-br from-[#fef3c7] via-champagneGold to-[#785912] shadow-xl">
+                        <div class="w-full h-full rounded-full bg-obsidian flex items-center justify-center">
+                            <svg class="w-10 h-10 sm:w-11 sm:h-11" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                                <defs>
+                                    <linearGradient id="goldBowtie" x1="8" y1="14" x2="56" y2="50" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#FFF5C8" />
+                                        <stop offset="50%" stop-color="#D4AF37" />
+                                        <stop offset="100%" stop-color="#9A7214" />
+                                    </linearGradient>
+                                </defs>
+                                <!-- Subtle Top Crown / Diamond Accent -->
+                                <path d="M25 22L28 15L32 19L36 15L39 22H25Z" fill="url(#goldBowtie)" opacity="0.95" />
+                                <circle cx="32" cy="12" r="1.4" fill="#FFF5C8" />
+                                <!-- Minimalist Tuxedo Bowtie -->
+                                <path d="M12 26.5C12 25.4 13.1 24.7 14.1 25.2L29.5 32.8V39.2L14.1 46.8C13.1 47.3 12 46.6 12 45.5V26.5Z" fill="url(#goldBowtie)" />
+                                <path d="M52 26.5C52 25.4 50.9 24.7 49.9 25.2L34.5 32.8V39.2L49.9 46.8C50.9 47.3 52 46.6 52 45.5V26.5Z" fill="url(#goldBowtie)" />
+                                <!-- Center Bowtie Knot with Diamond Facet -->
+                                <rect x="28.5" y="30.5" width="7" height="11" rx="2" fill="#050505" stroke="url(#goldBowtie)" stroke-width="1.8" />
+                                <polygon points="32,33 34,36 32,39 30,36" fill="url(#goldBowtie)" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Main Brand Title -->
+                <h1 class="club-title font-serifLuxury font-extrabold leading-[1.15] tracking-[0.08em] bg-gradient-to-b from-white via-[#f7e5ad] to-champagneGold bg-clip-text text-transparent mb-2.5">
+                    PB VIP CLUB
+                </h1>
+
+                <!-- 4. Short 1-Line Policy-Safe Subtitle -->
+                <p class="club-subtitle text-slate-300/90 leading-relaxed max-w-[320px] mb-5">
+                    Luxury lifestyle, nightlife vibes &amp; daily entertainment updates.
+                </p>
+
+                <!-- 5. 3 Compact Pill Tags in a Single Clean Row -->
+                <div class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 mb-6 w-full">
+                    <span class="px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[11px] font-medium text-slate-200 whitespace-nowrap">
+                        VIP Lifestyle
+                    </span>
+                    <span class="px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[11px] font-medium text-slate-200 whitespace-nowrap">
+                        Daily Trends
+                    </span>
+                    <span class="px-2.5 py-1 rounded-full bg-champagneGold/[0.08] border border-champagneGold/25 text-[11px] font-medium text-[#f1d88a] whitespace-nowrap">
+                        Free Access
+                    </span>
+                </div>
+
+                <!-- 6. Single Prominent Champagne-Gold CTA Button (ONLY EXTERNAL LINK) -->
+                <a
+                    id="telegram-cta"
+                    href="https://t.me/+FEARj9TXNedhZDg1"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="group relative w-full inline-flex items-center justify-center gap-2.5 py-3.5 px-5 sm:py-4 sm:px-6 rounded-2xl bg-gradient-to-r from-[#b8860b] via-champagneGold to-[#f0d068] text-obsidian font-sans font-bold text-[14px] sm:text-[15px] tracking-[0.03em] shadow-[0_10px_30px_-8px_rgba(212,175,55,0.55)] transition-transform duration-200 hover:scale-[1.015] active:scale-[0.985] overflow-hidden focus:outline-none focus:ring-2 focus:ring-champagneGold focus:ring-offset-2 focus:ring-offset-obsidian"
+                >
+                    <!-- Subtle Shimmer Sweep -->
+                    <span aria-hidden="true" class="pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-white/40 to-transparent animate-shimmerSweep"></span>
+
+                    <!-- Telegram Paper-Plane Icon -->
+                    <svg class="w-5 h-5 flex-shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 relative z-10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M21.944 4.106a1.5 1.5 0 0 0-1.61-.24L2.95 11.12a1.45 1.45 0 0 0 .12 2.71l4.47 1.49 1.72 5.38a1.2 1.2 0 0 0 2.04.45l2.53-2.58 4.41 3.24a1.5 1.5 0 0 0 2.36-.91l2.74-15.16a1.5 1.5 0 0 0-1.396-1.634zM9.75 14.37l8.2-5.18-6.48 6.46-.37 3.16-1.35-4.44z"/>
+                    </svg>
+                    <span class="relative z-10">Join Telegram Channel</span>
+                </a>
+
+                <!-- Small Muted Trust Line -->
+                <p class="mt-3 text-[11px] text-slate-400 font-normal">
+                    Instant access on Telegram &bull; Free to join
+                </p>
+
+            </section>
+        </div>
+
+        <!-- =================================================================== -->
+        <!-- COMPACT META ADS COMPLIANCE FOOTER (IN-PAGE MODALS ONLY)            -->
+        <!-- =================================================================== -->
+        <footer class="w-full mt-4 sm:mt-5 px-2 text-center space-y-2.5">
+            <!-- In-Page Legal Modal Triggers (Buttons, NOT external links) -->
+            <nav aria-label="Legal Information" class="flex flex-wrap items-center justify-center gap-3 text-[11px] text-slate-400">
+                <button type="button" data-modal-open="privacy" class="hover:text-champagneGold transition-colors underline underline-offset-2 focus:outline-none">
+                    Privacy Policy
+                </button>
+                <span aria-hidden="true" class="text-slate-600">&bull;</span>
+                <button type="button" data-modal-open="terms" class="hover:text-champagneGold transition-colors underline underline-offset-2 focus:outline-none">
+                    Terms of Use
+                </button>
+                <span aria-hidden="true" class="text-slate-600">&bull;</span>
+                <button type="button" data-modal-open="disclaimer" class="hover:text-champagneGold transition-colors underline underline-offset-2 focus:outline-none">
+                    Disclaimer
+                </button>
+            </nav>
+
+            <!-- Required Meta Non-Affiliation Disclaimer -->
+            <p class="text-[10px] leading-relaxed text-slate-500 max-w-[380px] mx-auto">
+                This site is not a part of the Facebook&trade; website or Meta Platforms, Inc. Additionally, this site is NOT endorsed by Meta in any way.
+            </p>
+        </footer>
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- LIGHTWEIGHT IN-PAGE LEGAL MODAL (NO EXTERNAL URLS)                  -->
+    <!-- =================================================================== -->
+    <div id="legal-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4">
+        <div class="w-full max-w-[400px] rounded-2xl bg-[#111116] border border-champagneGold/30 p-5 sm:p-6 shadow-2xl text-left relative">
+            <div class="flex items-center justify-between gap-3 mb-3">
+                <h2 id="modal-title" class="font-serifLuxury text-base font-bold text-[#f1d88a] tracking-wide"></h2>
+                <button type="button" id="modal-close" aria-label="Close modal" class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 text-slate-300 flex items-center justify-center transition-colors focus:outline-none">
+                    &times;
+                </button>
+            </div>
+            <div id="modal-body" class="text-xs text-slate-300 leading-relaxed space-y-2.5 max-h-[60vh] overflow-y-auto pr-1"></div>
+            <div class="mt-5 text-right">
+                <button type="button" id="modal-done" class="px-4 py-1.5 rounded-lg bg-champagneGold/15 border border-champagneGold/40 text-xs font-semibold text-[#f1d88a] hover:bg-champagneGold/25 transition-colors">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- TELEGRAM LINK BINDER, SAFE META PIXEL & MODAL LOGIC                 -->
+    <!-- =================================================================== -->
+    <script>
+        const TELEGRAM_URL = "https://t.me/+FEARj9TXNedhZDg1";
+
+        const LEGAL_CONTENT = {
+            privacy: {
+                title: "Privacy Policy",
+                body: `
+                    <p>We respect your privacy. This landing page does not collect, store, or sell personal information such as names, email addresses, or phone numbers.</p>
+                    <p>Basic anonymous analytics or advertising pixels may be used to measure page visits and button clicks to improve community reach.</p>
+                    <p>When you click the Telegram button, you are redirected to the Telegram platform, which operates under its own privacy policy.</p>
+                `
+            },
+            terms: {
+                title: "Terms of Use",
+                body: `
+                    <p>By accessing this page and joining our Telegram community, you agree to follow community guidelines and respect all members.</p>
+                    <p>All content shared in the community is for general lifestyle, nightlife culture, and entertainment informational purposes only.</p>
+                    <p>We reserve the right to update or discontinue community access at any time without prior notice.</p>
+                `
+            },
+            disclaimer: {
+                title: "Disclaimer",
+                body: `
+                    <p>This site is not a part of the Facebook&trade; website or Meta Platforms, Inc. Additionally, this site is NOT endorsed by Meta in any way.</p>
+                    <p>Telegram&trade; is a trademark of Telegram FZ-LLC. PB VIP CLUB is an independently operated lifestyle community and is not affiliated with any third-party brand or platform.</p>
+                `
+            }
+        };
+
+        (function initPage() {
+            try {
+                // 1. Bind single Telegram CTA and safe Meta Pixel Lead tracking
+                const ctaButton = document.getElementById("telegram-cta");
+                if (ctaButton) {
+                    ctaButton.setAttribute("href", TELEGRAM_URL);
+                    ctaButton.addEventListener("click", function () {
+                        try {
+                            if (typeof window.fbq === "function") {
+                                window.fbq("track", "Lead");
+                            }
+                        } catch (pixelErr) {
+                            console.error("Meta Pixel tracking error:", pixelErr);
+                        }
+                    });
+                }
+
+                // 2. Lightweight In-Page Legal Modals
+                const modal = document.getElementById("legal-modal");
+                const modalTitle = document.getElementById("modal-title");
+                const modalBody = document.getElementById("modal-body");
+                const closeBtn = document.getElementById("modal-close");
+                const doneBtn = document.getElementById("modal-done");
+                const triggers = document.querySelectorAll("[data-modal-open]");
+
+                function openModal(key) {
+                    const data = LEGAL_CONTENT[key];
+                    if (!data || !modal) return;
+                    modalTitle.textContent = data.title;
+                    modalBody.innerHTML = data.body;
+                    modal.classList.remove("hidden");
+                    modal.classList.add("flex");
+                }
+
+                function closeModal() {
+                    if (!modal) return;
+                    modal.classList.add("hidden");
+                    modal.classList.remove("flex");
+                }
+
+                triggers.forEach(function (btn) {
+                    btn.addEventListener("click", function () {
+                        openModal(btn.getAttribute("data-modal-open"));
+                    });
+                });
+
+                if (closeBtn) closeBtn.addEventListener("click", closeModal);
+                if (doneBtn) doneBtn.addEventListener("click", closeModal);
+
+                if (modal) {
+                    modal.addEventListener("click", function (e) {
+                        if (e.target === modal) closeModal();
+                    });
+                }
+
+                document.addEventListener("keydown", function (e) {
+                    if (e.key === "Escape") closeModal();
+                });
+            } catch (err) {
+                console.error("Initialization error:", err);
+            }
+        })();
+    </script>
+</body>
+</html>
